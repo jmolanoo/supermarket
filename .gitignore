@@ -1,0 +1,62 @@
+# ==============================================================================
+# Supermarket — Git Ignore
+# ==============================================================================
+
+### Environment & Secrets ###
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+
+### Java / Maven ###
+target/
+backend/target/
+*.jar
+*.war
+*.ear
+*.log
+hs_err_pid*
+!.mvn/wrapper/maven-wrapper.jar
+
+### Node / React / Vite ###
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+### Python / Dev Mail ###
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+### Docker / Local Data ###
+mysql_data/
+*.pid
+*.sql.bak
+
+### IDEs & OS ###
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+.apt_generated
+.springBeans
+.sts4-cache
+.DS_Store
+Thumbs.db
+*.swp
+*~

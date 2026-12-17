@@ -1,0 +1,14 @@
+FROM python:3.12-alpine
+
+WORKDIR /app
+
+COPY dev-mail-server.py /app/dev-mail-server.py
+
+ENV SMTP_HOST=0.0.0.0 \
+    SMTP_PORT=1025 \
+    WEB_HOST=0.0.0.0 \
+    WEB_PORT=8025
+
+EXPOSE 1025 8025
+
+CMD ["python3", "-u", "/app/dev-mail-server.py"]
