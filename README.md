@@ -39,31 +39,52 @@
 
 <table>
   <tr>
-    <td width="33%" valign="top">
-      <h3>🛒 Tienda y Compra</h3>
+    <td width="50%" valign="top">
+      <p align="left">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/logo-google-dark.png">
+          <source media="(prefers-color-scheme: light)" srcset="./docs/assets/logo-google-light.png">
+          <img src="./docs/assets/logo-google-light.png" alt="Google OAuth 2.0" height="46">
+        </picture>
+      </p>
+      <h3>Inicio de Sesión con Google (OAuth 2.0)</h3>
       <ul>
-        <li><strong>Catálogo real:</strong> <code>476</code> productos en <code>7</code> categorías (Bebidas, Carnes, Despensa, Farmacia, Limpieza, Papelería y Snacks).</li>
+        <li><strong>Acceso y registro en 1 clic:</strong> botón oficial de <em>Google Identity Services</em> en login y registro.</li>
+        <li><strong>Verificación segura:</strong> validación criptográfica de tokens <code>RS256</code> (JWKS) directamente en el backend.</li>
+        <li><strong>Alta automática:</strong> creación instantánea del perfil de cliente y coexistencia con registro por correo + código <strong>OTP</strong>.</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <p align="left">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/logo-wompi-dark.png">
+          <source media="(prefers-color-scheme: light)" srcset="./docs/assets/logo-wompi-light.png">
+          <img src="./docs/assets/logo-wompi-light.png" alt="Wompi Colombia" height="46">
+        </picture>
+      </p>
+      <h3>Pagos en Línea con Wompi Colombia</h3>
+      <ul>
+        <li><strong>Checkout embebido oficial:</strong> integración directa del widget de Wompi y redirección verificada tras el pago.</li>
+        <li><strong>Integridad y webhooks:</strong> firma criptográfica <code>SHA-256</code> y confirmación automática de pedidos en tiempo real.</li>
+        <li><strong>Control de inventario:</strong> liberación automática de stock ante pagos rechazados o anulados, más opción en <strong>Efectivo</strong>.</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🛒 Experiencia de Compra &amp; Catálogo Real</h3>
+      <ul>
+        <li><strong>Catálogo completo:</strong> <code>476</code> productos reales en <code>7</code> categorías (Bebidas, Carnes, Despensa, Farmacia, Limpieza, Papelería y Snacks).</li>
         <li><strong>Búsqueda en vivo:</strong> barra superior con previsualización instantánea mientras escribes y filtros por categoría o precio.</li>
-        <li><strong>Ofertas y destacados:</strong> carrusel promocional, sección de descuentos y secciones dinámicas por pasillo.</li>
-        <li><strong>Variantes y carrito:</strong> selector de tamaños/presentaciones, control rápido desde cada tarjeta y pago con <strong>Wompi</strong> o <strong>Efectivo</strong>.</li>
+        <li><strong>Ofertas, variantes y carrito:</strong> carrusel promocional, selector de tamaños/presentaciones y control rápido desde cada tarjeta.</li>
       </ul>
     </td>
-    <td width="33%" valign="top">
-      <h3>🔐 Seguridad y Acceso</h3>
+    <td width="50%" valign="top">
+      <h3>📊 Panel Administrativo Analítico</h3>
       <ul>
-        <li><strong>Registro con OTP:</strong> validación por código de un solo uso enviado por correo electrónico antes de activar la cuenta.</li>
-        <li><strong>Contraseña robusta:</strong> lista de requisitos en tiempo real y flujo completo de recuperación por correo.</li>
-        <li><strong>Google OAuth 2.0:</strong> inicio y registro con un clic mediante Google Identity Services.</li>
-        <li><strong>Control de roles:</strong> separación estricta entre clientes (<code>ROLE_CLIENT</code>) y administradores (<code>ROLE_ADMINISTRATOR</code>).</li>
-      </ul>
-    </td>
-    <td width="33%" valign="top">
-      <h3>📊 Panel Administrativo</h3>
-      <ul>
-        <li><strong>Dashboard ejecutivo:</strong> KPIs de ingresos, ticket promedio, unidades vendidas y tendencia de los últimos 30 días.</li>
-        <li><strong>Analítica visual:</strong> ventas por categoría, distribución de métodos de pago y ranking Top 10 de productos más vendidos.</li>
-        <li><strong>Operación diaria:</strong> gestión de pedidos, ajuste de inventario con alertas de stock bajo, campañas de ofertas y usuarios.</li>
-        <li><strong>Proveedores:</strong> directorio de proveedores con seguimiento de productos asignados.</li>
+        <li><strong>Dashboard ejecutivo:</strong> KPIs en tiempo real, gráfica de ventas de los últimos 30 días y ventas por categoría.</li>
+        <li><strong>Métodos de pago y Top 10:</strong> distribución Wompi vs. Efectivo y ranking de productos más vendidos.</li>
+        <li><strong>Operación integral:</strong> gestión de pedidos, inventario con alertas de stock bajo, ofertas, usuarios y <strong>Proveedores</strong>.</li>
       </ul>
     </td>
   </tr>
