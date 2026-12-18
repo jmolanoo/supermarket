@@ -1,0 +1,112 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  backend-tests:
+    name: Backend · JUnit + JaCoCo
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Run JUnit tests & generate JaCoCo report
+        run: |
+          chmod +x mvnw
+          ./mvnw -B test
+
+      - name: Compute JaCoCo line coverage
+        id: cov
+        working-directory: .
+        run: |
+          python3 - <<'PY'
+          import json, os, xml.etree.ElementTree as ET
+          root = ET.parse("backend/target/site/jacoco/jacoco.xml").getroot()
+          line_counter = next(c for c in root.findall("counter") if c.attrib.get("type") == "LINE")
+          covered = int(line_counter.attrib["covered"])
+          missed = int(line_counter.attrib["missed"])
+          total = covered + missed
+          pct = (covered / total * 100.0) if total else 0.0
+          color = (
+              "brightgreen" if pct >= 80 else
+              "green" if pct >= 65 else
+              "yellowgreen" if pct >= 50 else
+              "yellow" if pct >= 35 else
+              "orange"
+          )
+          payload = {"schemaVersion": 1, "label": "cobertura", "message": f"{pct:.1f}%", "color": color}
+          os.makedirs(".badge-out", exist_ok=True)
+          with open(".badge-out/coverage.json", "w", encoding="utf-8") as f:
+              json.dump(payload, f)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as s:
+              s.write(f"### Supermarket Backend Coverage (JaCoCo)\n- **Lines covered:** {covered}/{total} (**{pct:.1f}%**)\n")
+          print(f"JaCoCo line coverage: {pct:.1f}% ({covered}/{total})")
+          PY
+
+      - name: Upload JaCoCo HTML report
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-report
+          path: backend/target/site/jacoco
+
+      - name: Publish coverage badge JSON
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        working-directory: .
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin badges >/dev/null 2>&1; then
+            git fetch origin badges
+            git checkout -B badges origin/badges
+          else
+            git checkout --orphan badges
+            git rm -rf --cached . >/dev/null 2>&1 || true
+          fi
+          cp .badge-out/coverage.json coverage.json
+          git add -f coverage.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(ci): update Supermarket coverage badge"
+            git push origin badges
+          fi
+
+  frontend-build:
+    name: Frontend · Vite Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies & build
+        run: |
+          npm ci
+          npm run build

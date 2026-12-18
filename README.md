@@ -13,6 +13,8 @@
   <img src="https://img.shields.io/badge/MySQL-8.0-1f4d2a?style=for-the-badge&logo=mysql&logoColor=bfecac" alt="MySQL 8"/>
   <img src="https://img.shields.io/badge/Docker-Compose-166534?style=for-the-badge&logo=docker&logoColor=bfecac" alt="Docker"/>
   <img src="https://img.shields.io/badge/Pagos-Wompi_Colombia-229947?style=for-the-badge" alt="Wompi Colombia"/>
+  <a href="https://github.com/jmolanoo/supermarket/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/jmolanoo/supermarket/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI" alt="CI Status"/></a>
+  <a href="https://github.com/jmolanoo/supermarket/actions/workflows/ci.yml"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/jmolanoo/supermarket/badges/coverage.json&style=for-the-badge" alt="Cobertura"/></a>
 </p>
 
 <p align="center">
@@ -138,6 +140,27 @@
 | **Base de Datos** | MySQL 8.0 con carga automática de catálogo y datos de prueba |
 | **Pagos y Auth** | Wompi Colombia (Checkout + Webhooks), Google OAuth 2.0, SMTP OTP |
 | **Despliegue** | Docker Compose (`frontend` Nginx, `backend` API, `mysql`, `mail`) |
+
+---
+
+## Pruebas y Cobertura
+
+La plataforma cuenta con **20 pruebas automatizadas** en el backend ejecutadas en cada `push` mediante **GitHub Actions** sobre perfil aislado `test` (H2 en modo MySQL) con reporte de cobertura generado por **JaCoCo**:
+
+| Capa | Cantidad | Herramientas y alcance |
+| :--- | :--- | :--- |
+| **Backend (API & Seguridad)** | **20 pruebas** (`6` archivos) | `JUnit 5` + `Spring Boot Test` + `Spring Security Test` (catálogo, carrito, autenticación OTP, Google OAuth, webhooks Wompi y flujo de compra) |
+| **Cobertura & Frontend** | Reporte `JaCoCo` + `Vite Build` | Cobertura de líneas en `backend/target/site/jacoco/index.html` y validación de compilación SPA en cada `push` |
+
+```bash
+# Ejecutar las 20 pruebas JUnit y generar el reporte HTML de JaCoCo
+cd backend
+./mvnw test
+
+# Verificar build de producción del frontend
+cd frontend
+npm run build
+```
 
 ---
 
